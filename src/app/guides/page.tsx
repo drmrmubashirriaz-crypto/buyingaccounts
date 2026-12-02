@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BrandMark from "@/components/BrandMark";
+import SiteBackdrop from "@/components/SiteBackdrop";
 import { listingGuides } from "@/content/listings";
 
 export const metadata: Metadata = {
@@ -11,56 +13,50 @@ export const metadata: Metadata = {
 export default function GuidesIndexPage() {
   return (
     <div className="relative flex min-h-[100dvh] flex-col">
-      <div className="ba-atmosphere absolute inset-0" />
-      <div className="ba-noise absolute inset-0" />
+      <SiteBackdrop />
 
-      <header className="relative z-10 mx-auto flex w-full max-w-3xl items-center justify-between px-5 pb-2 pt-6 sm:pt-10">
-        <Link href="/" className="group">
-          <div className="font-display text-2xl tracking-tight text-ink-950 sm:text-3xl">
-            BuyingAccounts
-          </div>
-          <div className="mt-0.5 text-xs tracking-[0.18em] text-ink-700/45 uppercase">
-            buyingaccounts.com
-          </div>
-        </Link>
+      <header className="relative z-10 mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-5 pb-2 pt-6 sm:pt-10">
+        <BrandMark href="/" size="lg" />
         <Link
           href="/"
-          className="text-xs text-ink-700/50 transition hover:text-ink-900"
+          className="rounded-xl bg-ink-950 px-3 py-1.5 text-xs font-medium text-mist-50 transition hover:bg-ink-800"
         >
-          Chat
+          Open chat
         </Link>
       </header>
 
       <main className="relative z-10 mx-auto w-full max-w-3xl flex-1 px-4 pb-16 sm:px-5">
-        <div className="animate-fade-up pt-6 sm:pt-8">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-signal-dim">
+        <div className="animate-fade-up pt-6 sm:pt-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-signal-dim">
             Editorial guides
           </p>
-          <h1 className="mt-2 font-display text-[1.65rem] text-ink-950 sm:text-4xl">
+          <h1 className="mt-3 font-display text-[2rem] font-semibold leading-[1.08] tracking-[-0.03em] text-ink-950 sm:text-[2.75rem]">
             Best sites to buy accounts
           </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-700/70 sm:text-base">
-            Short comparison pages with deep links into niche shop product
-            pages — plus a chat quote if you want BuyingAccounts to source for
-            you.
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-700/70 sm:text-base">
+            Niche-shop comparisons with deep product links — plus a chat quote
+            if you want BuyingAccounts to source for you.
           </p>
 
-          <ul className="mt-8 divide-y divide-ink-900/8 overflow-hidden rounded-3xl bg-white/55 shadow-chat ring-1 ring-ink-900/10 backdrop-blur-md">
-            {listingGuides.map((g) => (
+          <ul className="ba-panel mt-9 divide-y divide-ink-900/8 overflow-hidden rounded-[1.75rem] ring-1 ring-ink-900/10">
+            {listingGuides.map((g, i) => (
               <li key={g.slug}>
                 <Link
                   href={`/${g.slug}`}
-                  className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-white/70"
+                  className="group flex items-center justify-between gap-4 px-5 py-5 transition hover:bg-white/55 sm:px-6"
+                  style={{ animationDelay: `${i * 40}ms` }}
                 >
                   <span>
-                    <span className="block font-display text-lg text-ink-950">
+                    <span className="block font-display text-xl font-semibold tracking-[-0.02em] text-ink-950 transition group-hover:text-ink-800">
                       {g.product}
                     </span>
-                    <span className="mt-0.5 block text-sm text-ink-700/60">
+                    <span className="mt-1 block text-sm text-ink-700/60">
                       {g.h1}
                     </span>
                   </span>
-                  <span className="shrink-0 text-xs text-signal-dim">Open →</span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink-950 text-sm text-mist-50 transition group-hover:bg-signal group-hover:text-ink-950">
+                    →
+                  </span>
                 </Link>
               </li>
             ))}
