@@ -5,7 +5,7 @@ import { listingGuides } from "@/content/listings";
 export const metadata: Metadata = {
   title: "Guides — Best sites to buy accounts | BuyingAccounts",
   description:
-    "Editorial best-sites guides for Discord, CODM, Fortnite, Netflix, Steam, Semrush, and more — with marketplace comparison tables and chat quotes.",
+    "Editorial best-sites guides for Instagram, Snapchat, Semrush, Discord, CODM, Fortnite, Netflix, Steam, and more — niche-shop comparisons and chat quotes.",
 };
 
 export default function GuidesIndexPage() {
@@ -40,9 +40,9 @@ export default function GuidesIndexPage() {
             Best sites to buy accounts
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-700/70 sm:text-base">
-            Short comparison pages with deep links into marketplace seller
-            catalogs — plus a chat quote if you want BuyingAccounts to source
-            for you.
+            Short comparison pages with deep links into niche shop product
+            pages — plus a chat quote if you want BuyingAccounts to source for
+            you.
           </p>
 
           <ul className="mt-8 divide-y divide-ink-900/8 overflow-hidden rounded-3xl bg-white/55 shadow-chat ring-1 ring-ink-900/10 backdrop-blur-md">
