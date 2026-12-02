@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import BrandMark from "@/components/BrandMark";
+import SiteBackdrop from "@/components/SiteBackdrop";
 import type { AlertLog, Order } from "@/lib/types";
 
 export default function AdminPage() {
@@ -50,12 +52,16 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="ba-atmosphere relative min-h-[100dvh] text-ink-900">
-      <div className="ba-noise absolute inset-0" />
+    <div className="relative min-h-[100dvh] text-ink-900">
+      <SiteBackdrop />
       <div className="relative z-10 mx-auto max-w-5xl px-5 py-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <a href="/" className="text-xs text-ink-700/50 hover:text-ink-900">
+            <BrandMark href="/" size="sm" />
+            <a
+              href="/"
+              className="mt-3 block text-xs font-medium text-ink-700/50 hover:text-ink-900"
+            >
               ← Chat
             </a>
             <h1 className="mt-2 font-display text-3xl text-ink-950">

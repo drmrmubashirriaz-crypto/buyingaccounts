@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import BrandMark from "@/components/BrandMark";
+import SiteBackdrop from "@/components/SiteBackdrop";
 import type { ChatMessage, ChatSession, Order } from "@/lib/types";
 
 function StatusPill({ status }: { status?: string }) {
@@ -32,14 +34,14 @@ function MessageBubble({
       className={`flex animate-fade-up ${mine ? "justify-end" : "justify-start"}`}
     >
       <div
-        className={`max-w-[min(100%,34rem)] px-4 py-3 text-[15px] leading-relaxed ${
+        className={`max-w-[min(100%,34rem)] px-4 py-3.5 text-[15px] leading-relaxed ${
           mine
-            ? "rounded-2xl rounded-br-md bg-ink-900 text-mist-50"
-            : "rounded-2xl rounded-bl-md bg-white/75 text-ink-900 ring-1 ring-ink-900/8"
+            ? "rounded-2xl rounded-br-md bg-ink-950 text-mist-50 shadow-lift"
+            : "rounded-2xl rounded-bl-md bg-white/85 text-ink-900 shadow-lift ring-1 ring-ink-900/8"
         }`}
       >
         {!mine && (
-          <div className="mb-1.5 font-display text-[11px] tracking-[0.16em] text-signal-dim uppercase">
+          <div className="mb-1.5 font-display text-[11px] font-semibold tracking-[0.18em] text-signal-dim uppercase">
             BuyingAccounts
           </div>
         )}
@@ -52,9 +54,9 @@ function MessageBubble({
 
         {isQuote && message.meta?.priceUsd != null && !streaming && (
           <div className="mt-3 border-t border-ink-900/10 pt-3">
-            <div className="font-display text-3xl text-ink-950">
+            <div className="font-display text-3xl tracking-tight text-ink-950">
               ${message.meta.priceUsd}
-              <span className="ml-1 text-sm font-sans tracking-wide text-ink-700/55">
+              <span className="ml-1.5 text-sm font-sans font-medium tracking-wide text-ink-700/50">
                 USD fixed
               </span>
             </div>
@@ -67,7 +69,7 @@ function MessageBubble({
               href={message.meta.paymentUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-xl bg-signal px-4 py-2.5 text-sm font-medium text-ink-950 transition hover:bg-signal-glow"
+              className="inline-flex items-center justify-center rounded-xl bg-signal px-4 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-signal-glow"
             >
               Open crypto checkout
             </a>
@@ -328,29 +330,19 @@ export default function ChatApp() {
 
   return (
     <div className="relative flex min-h-[100dvh] flex-col">
-      <div className="ba-atmosphere absolute inset-0" />
-      <div className="ba-noise absolute inset-0" />
-      <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 animate-drift rounded-full bg-signal/25 blur-3xl" />
-      <div className="pointer-events-none absolute right-0 top-40 h-80 w-80 animate-drift rounded-full bg-ember/15 blur-3xl [animation-delay:4s]" />
+      <SiteBackdrop />
 
-      <header className="relative z-10 mx-auto flex w-full max-w-3xl items-center justify-between px-5 pb-2 pt-6 sm:pt-10">
-        <a href="/" className="group">
-          <div className="font-display text-2xl tracking-tight text-ink-950 sm:text-3xl">
-            BuyingAccounts
-          </div>
-          <div className="mt-0.5 text-xs tracking-[0.18em] text-ink-700/45 uppercase">
-            buyingaccounts.com
-          </div>
-        </a>
-        <div className="flex items-center gap-3">
+      <header className="relative z-10 mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-5 pb-2 pt-6 sm:pt-10">
+        <BrandMark href="/" size="lg" />
+        <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
           {engine && (
             <span
-              className={`hidden text-[10px] uppercase tracking-[0.14em] sm:inline ${
+              className={`hidden rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ring-1 sm:inline ${
                 engine === "llm_error"
-                  ? "text-ember"
+                  ? "text-ember ring-ember/30"
                   : engine === "llm"
-                    ? "text-signal-dim"
-                    : "text-ink-700/40"
+                    ? "text-signal-dim ring-signal/25"
+                    : "text-ink-700/45 ring-ink-900/10"
               }`}
               title={
                 engine === "llm"
@@ -372,20 +364,20 @@ export default function ChatApp() {
           <StatusPill status={order?.status || chat?.phase} />
           <a
             href="/guides"
-            className="text-xs text-ink-700/45 transition hover:text-ink-900"
+            className="text-xs font-medium text-ink-700/50 transition hover:text-ink-950"
           >
             Guides
           </a>
           <a
             href="/admin"
-            className="hidden text-xs text-ink-700/45 transition hover:text-ink-900 sm:inline"
+            className="hidden text-xs font-medium text-ink-700/45 transition hover:text-ink-950 sm:inline"
           >
             Operator
           </a>
           <button
             type="button"
             onClick={newChat}
-            className="text-xs text-ink-700/45 transition hover:text-ink-900"
+            className="rounded-xl bg-ink-950 px-3 py-1.5 text-xs font-medium text-mist-50 transition hover:bg-ink-800"
           >
             New chat
           </button>
@@ -393,19 +385,24 @@ export default function ChatApp() {
       </header>
 
       <main className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pb-6 sm:px-5">
-        <section className="animate-fade-up pb-5 pt-4 sm:pb-8 sm:pt-6">
-          <h1 className="max-w-xl font-display text-[1.65rem] leading-[1.15] text-ink-950 sm:text-4xl">
+        <section className="animate-fade-up pb-5 pt-5 sm:pb-8 sm:pt-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-signal-dim">
+            Chat marketplace
+          </p>
+          <h1 className="mt-2 max-w-xl font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink-950 sm:text-[3rem]">
             Name the account.
-            <span className="block text-signal-dim">Get a fixed price.</span>
+            <span className="mt-1 block bg-gradient-to-r from-signal-dim via-signal to-ember bg-clip-text text-transparent">
+              Get a fixed price.
+            </span>
           </h1>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-700/70 sm:text-base">
-            Chat marketplace — no catalog. Describe what you need; we quote,
-            you pay crypto, we deliver to your email.
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-700/70 sm:text-base">
+            No catalog. Describe what you need — we quote live, you pay crypto,
+            delivery hits your email.
           </p>
         </section>
 
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl bg-white/55 shadow-chat ring-1 ring-ink-900/10 backdrop-blur-md">
-          <div className="ba-scroll flex-1 space-y-3 overflow-y-auto px-4 py-5 sm:px-6">
+        <div className="ba-panel flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.75rem] ring-1 ring-ink-900/10">
+          <div className="ba-scroll flex-1 space-y-3.5 overflow-y-auto px-4 py-5 sm:px-6">
             {booting && (
               <div className="text-sm text-ink-700/50">Opening chat…</div>
             )}
@@ -434,7 +431,7 @@ export default function ChatApp() {
             )}
             {sending && streamDraft === null && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-white/80 px-4 py-3 ring-1 ring-ink-900/8">
+                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-white/90 px-4 py-3 ring-1 ring-ink-900/8">
                   <span className="typing-dot h-1.5 w-1.5 rounded-full bg-ink-700/50" />
                   <span className="typing-dot h-1.5 w-1.5 rounded-full bg-ink-700/50" />
                   <span className="typing-dot h-1.5 w-1.5 rounded-full bg-ink-700/50" />
@@ -446,7 +443,7 @@ export default function ChatApp() {
 
           <form
             onSubmit={onSubmit}
-            className="border-t border-ink-900/8 bg-white/40 p-3 sm:p-4"
+            className="border-t border-ink-900/8 bg-white/50 p-3 sm:p-4"
           >
             <div className="flex gap-2">
               <input
@@ -454,19 +451,19 @@ export default function ChatApp() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="e.g. Twitter 2009, or Fortnite with 200 CP level 2…"
-                className="flex-1 rounded-2xl border-0 bg-white/80 px-4 py-3 text-[15px] text-ink-950 outline-none ring-1 ring-ink-900/10 placeholder:text-ink-700/35 focus:ring-signal/50"
+                className="flex-1 rounded-2xl border-0 bg-white/90 px-4 py-3.5 text-[15px] text-ink-950 outline-none ring-1 ring-ink-900/10 placeholder:text-ink-700/35 transition focus:ring-2 focus:ring-signal/45"
                 disabled={booting || sending}
                 autoFocus
               />
               <button
                 type="submit"
                 disabled={booting || sending || !chat || !input.trim()}
-                className="rounded-2xl bg-signal px-5 py-3 text-sm font-medium text-ink-950 transition hover:bg-signal-glow disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-2xl bg-signal px-5 py-3.5 text-sm font-semibold text-ink-950 shadow-lift transition hover:bg-signal-glow disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Send
               </button>
             </div>
-            <div className="mt-2 flex flex-wrap gap-2 px-1">
+            <div className="mt-2.5 flex flex-wrap gap-2 px-1">
               {[
                 "Twitter 2009 account",
                 "Fortnite 200 CP level 2",
@@ -477,7 +474,7 @@ export default function ChatApp() {
                   type="button"
                   disabled={booting || sending || !chat}
                   onClick={() => send(s)}
-                  className="rounded-lg px-2.5 py-1 text-[11px] text-ink-700/55 ring-1 ring-ink-900/10 transition hover:bg-white/70 hover:text-ink-900 disabled:opacity-40"
+                  className="rounded-lg bg-white/60 px-2.5 py-1 text-[11px] font-medium text-ink-700/60 ring-1 ring-ink-900/10 transition hover:bg-white hover:text-ink-950 disabled:opacity-40"
                 >
                   {s}
                 </button>
@@ -488,7 +485,7 @@ export default function ChatApp() {
       </main>
 
       <footer className="relative z-10 mx-auto w-full max-w-3xl px-5 pb-6 pt-2 text-xs text-ink-700/40">
-        <a href="/guides" className="transition hover:text-ink-900">
+        <a href="/guides" className="font-medium transition hover:text-ink-900">
           Guides · Best sites to buy accounts
         </a>
       </footer>

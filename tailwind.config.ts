@@ -10,24 +10,24 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          950: "#071018",
-          900: "#0c1824",
+          950: "#061018",
+          900: "#0a1622",
           800: "#132536",
-          700: "#1a344a",
+          700: "#243b50",
         },
         mist: {
-          50: "#f4f7fa",
-          100: "#e8eef4",
-          200: "#d0dce8",
+          50: "#f3f7fb",
+          100: "#e6eef6",
+          200: "#c9d8e8",
         },
         signal: {
-          DEFAULT: "#1ec8a0",
-          dim: "#149876",
-          glow: "#3ee0b8",
+          DEFAULT: "#12c9a0",
+          dim: "#0b9f7d",
+          glow: "#3ad9b4",
         },
         ember: {
-          DEFAULT: "#e8703a",
-          soft: "#f4a07a",
+          DEFAULT: "#ef6b35",
+          soft: "#f3a07a",
         },
       },
       fontFamily: {
@@ -35,11 +35,13 @@ const config: Config = {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        chat: "0 24px 80px -24px rgba(7, 16, 24, 0.45)",
+        chat: "0 28px 90px -28px rgba(6, 16, 24, 0.5), 0 0 0 1px rgba(6, 16, 24, 0.04)",
+        brand: "0 14px 40px -18px rgba(6, 16, 24, 0.55)",
+        lift: "0 18px 50px -28px rgba(6, 16, 24, 0.35)",
       },
       keyframes: {
         "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(12px)" },
+          "0%": { opacity: "0", transform: "translateY(14px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
         "pulse-dot": {
@@ -48,13 +50,18 @@ const config: Config = {
         },
         drift: {
           "0%, 100%": { transform: "translate(0, 0) scale(1)" },
-          "50%": { transform: "translate(2%, -3%) scale(1.05)" },
+          "50%": { transform: "translate(3%, -4%) scale(1.06)" },
+        },
+        "sheen": {
+          "0%": { backgroundPosition: "0% 50%" },
+          "100%": { backgroundPosition: "100% 50%" },
         },
       },
       animation: {
-        "fade-up": "fade-up 0.55s ease-out both",
+        "fade-up": "fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both",
         "pulse-dot": "pulse-dot 1.2s ease-in-out infinite",
-        drift: "drift 18s ease-in-out infinite",
+        drift: "drift 20s ease-in-out infinite",
+        sheen: "sheen 8s linear infinite",
       },
     },
   },
