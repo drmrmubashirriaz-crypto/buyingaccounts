@@ -12,17 +12,66 @@ function formatUpdated(iso: string): string {
   });
 }
 
+function SectionList({
+  items,
+  bulletClass = "bg-signal",
+}: {
+  items: string[];
+  bulletClass?: string;
+}) {
+  return (
+    <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-700/75 sm:text-[15px]">
+      {items.map((item) => (
+        <li key={item.slice(0, 40)} className="flex gap-2.5">
+          <span
+            className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${bulletClass}`}
+            aria-hidden
+          />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function ListingGuidePage({ guide }: { guide: ListingGuide }) {
+  const showBestFor = guide.sites.some((s) => s.bestFor);
   const hasRich =
     Boolean(guide.whoItsFor?.length) ||
     Boolean(guide.buyerChecklist?.length) ||
     Boolean(guide.scamRedFlags?.length) ||
     Boolean(guide.priceSnapshot) ||
+    Boolean(guide.accountTypes?.length) ||
+    Boolean(guide.safeBuySteps?.length) ||
+    Boolean(guide.failureModes?.length) ||
+    Boolean(guide.methodology) ||
     Boolean(guide.howChatCompares) ||
     Boolean(guide.faqs?.length);
 
+  const faqJsonLd =
+    guide.faqSchema && guide.faqs && guide.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: guide.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <div className="relative flex min-h-[100dvh] flex-col">
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
       <div className="ba-atmosphere absolute inset-0" />
       <div className="ba-noise absolute inset-0" />
       <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 animate-drift rounded-full bg-signal/25 blur-3xl" />
@@ -81,17 +130,7 @@ export default function ListingGuidePage({ guide }: { guide: ListingGuide }) {
               <h2 className="font-display text-lg text-ink-950 sm:text-xl">
                 Who this guide is for
               </h2>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-700/75 sm:text-[15px]">
-                {guide.whoItsFor.map((item) => (
-                  <li key={item.slice(0, 40)} className="flex gap-2.5">
-                    <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal"
-                      aria-hidden
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <SectionList items={guide.whoItsFor} />
             </section>
           ) : null}
 
@@ -118,6 +157,15 @@ export default function ListingGuidePage({ guide }: { guide: ListingGuide }) {
                   >
                     {site.name}
                   </a>
+                  {site.bestFor ? (
+                    <p className="mt-2 text-sm text-ink-900">
+                      <span className="text-[10px] uppercase tracking-[0.12em] text-ink-700/40">
+                        Best for
+                      </span>
+                      <br />
+                      {site.bestFor}
+                    </p>
+                  ) : null}
                   <p className="mt-2 text-sm text-ink-800">
                     <span className="text-[10px] uppercase tracking-[0.12em] text-ink-700/40">
                       Why listed
@@ -132,16 +180,37 @@ export default function ListingGuidePage({ guide }: { guide: ListingGuide }) {
                     <br />
                     {site.notes}
                   </p>
+                  {site.pros && site.pros.length > 0 ? (
+                    <p className="mt-2 text-sm text-ink-800">
+                      <span className="text-[10px] uppercase tracking-[0.12em] text-ink-700/40">
+                        Pros
+                      </span>
+                      <br />
+                      {site.pros.join(" · ")}
+                    </p>
+                  ) : null}
+                  {site.cons && site.cons.length > 0 ? (
+                    <p className="mt-2 text-sm text-ink-700/70">
+                      <span className="text-[10px] uppercase tracking-[0.12em] text-ink-700/40">
+                        Cons
+                      </span>
+                      <br />
+                      {site.cons.join(" · ")}
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>
 
             {/* Desktop: table */}
             <div className="hidden overflow-x-auto sm:block">
-              <table className="w-full min-w-[36rem] text-left text-sm">
+              <table className="w-full min-w-[40rem] text-left text-sm">
                 <thead>
                   <tr className="border-b border-ink-900/8 text-[11px] uppercase tracking-[0.12em] text-ink-700/45">
                     <th className="px-5 py-3 font-medium">Site</th>
+                    {showBestFor ? (
+                      <th className="px-5 py-3 font-medium">Best for</th>
+                    ) : null}
                     <th className="px-5 py-3 font-medium">Why listed</th>
                     <th className="px-5 py-3 font-medium">Notes</th>
                   </tr>
@@ -158,7 +227,24 @@ export default function ListingGuidePage({ guide }: { guide: ListingGuide }) {
                         >
                           {site.name}
                         </a>
+                        {site.pros && site.pros.length > 0 ? (
+                          <p className="mt-2 text-xs text-ink-800">
+                            <span className="text-ink-700/40">Pros: </span>
+                            {site.pros.join(" · ")}
+                          </p>
+                        ) : null}
+                        {site.cons && site.cons.length > 0 ? (
+                          <p className="mt-1 text-xs text-ink-700/60">
+                            <span className="text-ink-700/40">Cons: </span>
+                            {site.cons.join(" · ")}
+                          </p>
+                        ) : null}
                       </td>
+                      {showBestFor ? (
+                        <td className="max-w-[11rem] px-5 py-4 text-ink-900">
+                          {site.bestFor}
+                        </td>
+                      ) : null}
                       <td className="max-w-[14rem] px-5 py-4 text-ink-800">
                         {site.whyListed}
                       </td>
@@ -171,6 +257,29 @@ export default function ListingGuidePage({ guide }: { guide: ListingGuide }) {
               </table>
             </div>
           </div>
+
+          {guide.accountTypes && guide.accountTypes.length > 0 ? (
+            <section className="mt-8">
+              <h2 className="font-display text-lg text-ink-950 sm:text-xl">
+                Account-type breakdown
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {guide.accountTypes.map((item) => (
+                  <li
+                    key={item.title}
+                    className="rounded-2xl bg-white/50 px-4 py-3.5 ring-1 ring-ink-900/8"
+                  >
+                    <p className="text-sm font-medium text-ink-950 sm:text-[15px]">
+                      {item.title}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-700/70">
+                      {item.body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           {guide.priceSnapshot ? (
             <section className="mt-8">
@@ -220,22 +329,62 @@ export default function ListingGuidePage({ guide }: { guide: ListingGuide }) {
             </section>
           ) : null}
 
+          {guide.safeBuySteps && guide.safeBuySteps.length > 0 ? (
+            <section className="mt-8">
+              <h2 className="font-display text-lg text-ink-950 sm:text-xl">
+                How to buy safely
+              </h2>
+              <ol className="mt-3 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-ink-700/75 sm:text-[15px]">
+                {guide.safeBuySteps.map((item) => (
+                  <li key={item.slice(0, 40)} className="pl-1">
+                    {item}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+
           {guide.scamRedFlags && guide.scamRedFlags.length > 0 ? (
             <section className="mt-8">
               <h2 className="font-display text-lg text-ink-950 sm:text-xl">
                 Scam red flags
               </h2>
-              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-700/75 sm:text-[15px]">
-                {guide.scamRedFlags.map((item) => (
-                  <li key={item.slice(0, 40)} className="flex gap-2.5">
-                    <span
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ember"
-                      aria-hidden
-                    />
-                    <span>{item}</span>
+              <SectionList items={guide.scamRedFlags} bulletClass="bg-ember" />
+            </section>
+          ) : null}
+
+          {guide.failureModes && guide.failureModes.length > 0 ? (
+            <section className="mt-8">
+              <h2 className="font-display text-lg text-ink-950 sm:text-xl">
+                Common failure modes
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {guide.failureModes.map((item) => (
+                  <li
+                    key={item.title}
+                    className="rounded-2xl bg-white/50 px-4 py-3.5 ring-1 ring-ink-900/8"
+                  >
+                    <p className="text-sm font-medium text-ink-950 sm:text-[15px]">
+                      {item.title}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-700/70">
+                      {item.body}
+                    </p>
                   </li>
                 ))}
               </ul>
+            </section>
+          ) : null}
+
+          {guide.methodology ? (
+            <section className="mt-8">
+              <h2 className="font-display text-lg text-ink-950 sm:text-xl">
+                How we pick sites
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-700/70 sm:text-[15px]">
+                {guide.methodology.summary}
+              </p>
+              <SectionList items={guide.methodology.points} />
             </section>
           ) : null}
 
@@ -247,17 +396,7 @@ export default function ListingGuidePage({ guide }: { guide: ListingGuide }) {
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-700/70 sm:text-[15px]">
                 {guide.howChatCompares.body}
               </p>
-              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-800 sm:text-[15px]">
-                {guide.howChatCompares.points.map((point) => (
-                  <li key={point.slice(0, 40)} className="flex gap-2.5">
-                    <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal"
-                      aria-hidden
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
+              <SectionList items={guide.howChatCompares.points} />
             </section>
           ) : null}
 
@@ -329,8 +468,9 @@ export default function ListingGuidePage({ guide }: { guide: ListingGuide }) {
 
           {hasRich && guide.lastUpdated ? (
             <p className="mt-6 text-[11px] text-ink-700/40">
-              Editorial shortlist last reviewed {formatUpdated(guide.lastUpdated)}.
-              Links and pricing on third-party shops change without notice.
+              Editorial shortlist last reviewed{" "}
+              {formatUpdated(guide.lastUpdated)}. Links and pricing on
+              third-party shops change without notice.
             </p>
           ) : null}
         </article>

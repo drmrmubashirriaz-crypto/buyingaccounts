@@ -5,6 +5,10 @@ export type ListingSite = {
   url: string;
   whyListed: string;
   notes: string;
+  /** Short “best for” line shown in the comparison table when set */
+  bestFor?: string;
+  pros?: string[];
+  cons?: string[];
 };
 
 export type ListingFaq = {
@@ -25,9 +29,14 @@ export type ListingRelatedGuide = {
   label: string;
 };
 
+export type ListingNamedItem = {
+  title: string;
+  body: string;
+};
+
 /**
- * Optional enrichment blocks. Semrush / Snapchat-style pages fill these;
- * thinner guides can omit and the template skips the section.
+ * Optional enrichment blocks. Rich guides (Semrush / Snapchat / Instagram)
+ * fill these; thinner guides can omit and the template skips the section.
  */
 export type ListingGuideExtras = {
   /** ISO date string YYYY-MM-DD */
@@ -39,12 +48,25 @@ export type ListingGuideExtras = {
     summary: string;
     bands: ListingPriceBand[];
   };
+  /** Account / access type breakdown (PVA vs aged vs niche, etc.) */
+  accountTypes?: ListingNamedItem[];
+  /** Numbered safe-buy steps */
+  safeBuySteps?: string[];
+  /** Common failure modes (reclaim, 2FA, email) */
+  failureModes?: ListingNamedItem[];
+  /** How we pick / rank sites */
+  methodology?: {
+    summary: string;
+    points: string[];
+  };
   howChatCompares: {
     headline: string;
     body: string;
     points: string[];
   };
   faqs: ListingFaq[];
+  /** When true, page emits FAQPage JSON-LD from faqs */
+  faqSchema?: boolean;
   relatedGuides: ListingRelatedGuide[];
 };
 

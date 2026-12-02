@@ -139,6 +139,10 @@ export const snapchatListing: ListingGuide = {
   ],
   relatedGuides: [
     {
+      slug: "best-sites-to-buy-instagram-accounts",
+      label: "Best sites to buy Instagram accounts",
+    },
+    {
       slug: "best-sites-to-buy-semrush-accounts",
       label: "Best sites to buy Semrush accounts",
     },
