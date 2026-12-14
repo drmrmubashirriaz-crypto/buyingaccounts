@@ -809,12 +809,32 @@ a {
   color: var(--ink-soft);
 }
 
+@media (max-width: 720px) {
+  .nav a[href="#shops"],
+  .nav a[href="#faq"] {
+    display: none;
+  }
+}
+
 @media (max-width: 520px) {
   .topbar {
-    align-items: flex-start;
+    align-items: center;
   }
 
   .logo-copy span {
     display: none;
+  }
+
+  .nav {
+    gap: 0.5rem;
+  }
+
+  .nav .pill {
+    display: none;
+  }
+
+  .article-header h1 {
+    font-size: 1.7rem;
+    letter-spacing: -0.03em;
   }
 }
