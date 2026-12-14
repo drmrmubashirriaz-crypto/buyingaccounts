@@ -399,6 +399,31 @@ a {
   color: var(--muted);
 }
 
+.dir-filters h2 + h2,
+.guide-toc + h2 {
+  margin-top: 1.25rem;
+}
+
+.guide-toc {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.guide-toc a {
+  display: block;
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.45rem;
+  text-decoration: none;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.guide-toc a:hover {
+  background: rgba(0, 168, 130, 0.08);
+  color: var(--mint-deep);
+}
+
 .filter-group {
   margin-bottom: 1.15rem;
 }

@@ -1,18 +1,8 @@
 /**
- * BuyingAccounts Directory — static helpers
- * Future chat: BuyingAccounts.mountChat('#ba-chat')
+ * BuyingAccounts Directory — filters + sort
  */
 (function () {
   var BA = (window.BuyingAccounts = window.BuyingAccounts || {});
-
-  BA.mountChat = function (selector) {
-    var el =
-      typeof selector === "string" ? document.querySelector(selector) : selector;
-    if (!el) return;
-    el.hidden = false;
-    el.innerHTML =
-      "<p>Chat widget slot ready — wire your script, then call <code>BuyingAccounts.mountChat('#ba-chat')</code>.</p>";
-  };
 
   function ready(fn) {
     if (document.readyState === "loading") {
@@ -105,6 +95,12 @@
     });
   }
 
+  function setAllChecked(inputs, on) {
+    Array.prototype.forEach.call(inputs, function (input) {
+      input.checked = on;
+    });
+  }
+
   function wireFilters() {
     var inputs = document.querySelectorAll(
       '.dir-filters input[type="checkbox"]'
@@ -118,9 +114,7 @@
     var reset = document.getElementById("reset-filters");
     if (reset) {
       reset.addEventListener("click", function () {
-        Array.prototype.forEach.call(inputs, function (input) {
-          input.checked = true;
-        });
+        setAllChecked(inputs, true);
         document.querySelectorAll(".chip").forEach(function (chip) {
           chip.classList.toggle(
             "is-on",
@@ -146,11 +140,14 @@
           c.classList.toggle("is-on", c === chip);
         });
 
+        if (value === "all") {
+          setAllChecked(inputs, true);
+          applyDirectoryFilters();
+          return;
+        }
+
+        // Keep price open; narrow type or best
         Array.prototype.forEach.call(inputs, function (input) {
-          if (value === "all") {
-            input.checked = true;
-            return;
-          }
           if (input.name === "price") {
             input.checked = true;
             return;
@@ -178,7 +175,5 @@
     applyDirectoryFilters();
   }
 
-  ready(function () {
-    wireFilters();
-  });
+  ready(wireFilters);
 })();
