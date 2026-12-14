@@ -152,10 +152,10 @@
             input.checked = true;
             return;
           }
-          if (value === "packs") {
+          if (value === "bulk" || value === "packs") {
             input.checked =
               input.nameAttribute("name") === "best"
-                ? input.value === "packs"
+                ? input.value === "bulk" || value === "packs"
                 : true;
             return;
           }
