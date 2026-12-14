@@ -17,9 +17,10 @@
     />
     <link rel="stylesheet" href="css/site.css" />
   </head>
-  <body>
+  <body data-page="home">
     <div class="bg" aria-hidden="true"></div>
     <div class="site">
+      <!-- SITE_HEADER_START -->
       <header class="topbar">
         <a class="logo" href="index.html">
           <span class="logo-mark">BA</span>
@@ -28,12 +29,22 @@
             <span>Directory</span>
           </span>
         </a>
-        <nav class="nav" aria-label="Primary">
-          <a href="index.html" aria-current="page">Home</a>
-          <a href="buy-instagram-accounts.html">Instagram</a>
-          <a href="buy-linkedin-accounts.html">LinkedIn</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="Primary">
+          <a href="index.html" data-nav="home">Home</a>
+          <a href="buy-instagram-accounts.html" data-nav="instagram">Instagram</a>
+          <a href="buy-linkedin-accounts.html" data-nav="linkedin">LinkedIn</a>
         </nav>
       </header>
+      <!-- SITE_HEADER_END -->
 
       <section class="hero home-hero">
         <p class="kicker">Account shop directories</p>
@@ -99,12 +110,44 @@
           <li>Buy a small test. Change password, email, and 2FA before scaling.</li>
         </ol>
       </section>
-
-      <footer class="footer">
-        <a href="buy-instagram-accounts.html">Instagram</a>
-        <a href="buy-linkedin-accounts.html">LinkedIn</a>
-        <span class="right">BuyingAccounts</span>
+      <!-- SITE_FOOTER_START -->
+      <footer class="site-footer">
+        <div class="site-footer-main">
+          <div class="site-footer-brand">
+            <a class="logo" href="index.html">
+              <span class="logo-mark">BA</span>
+              <span class="logo-copy">
+                <strong>BuyingAccounts</strong>
+                <span>Directory</span>
+              </span>
+            </a>
+            <p>
+              Shop directories for Instagram and LinkedIn — real product links, filters,
+              and buyer checks.
+            </p>
+          </div>
+          <div class="site-footer-col">
+            <h3>Directories</h3>
+            <a href="index.html">Home</a>
+            <a href="buy-instagram-accounts.html">Buy Instagram accounts</a>
+            <a href="buy-linkedin-accounts.html">Buy LinkedIn accounts</a>
+          </div>
+          <div class="site-footer-col">
+            <h3>On each guide</h3>
+            <a href="buy-instagram-accounts.html#listings">Instagram shops</a>
+            <a href="buy-linkedin-accounts.html#listings">LinkedIn shops</a>
+            <a href="buy-instagram-accounts.html#checklist">Buyer checklist</a>
+          </div>
+        </div>
+        <div class="site-footer-bar">
+          <p>
+            Buying accounts can violate platform terms. Guides are for research — always
+            re-check live shop pages before you pay.
+          </p>
+          <span>© 2026 BuyingAccounts</span>
+        </div>
       </footer>
+      <!-- SITE_FOOTER_END -->
     </div>
     <script src="js/site.js"></script>
   </body>

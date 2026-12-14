@@ -5,23 +5,31 @@ Upload-ready HTML/CSS/JS review directory.
 ## Files
 
 ```
-index.html                                 → directory hub
-buy-instagram-accounts.html                → Buy Instagram accounts (keyword URL)
-buy-linkedin-accounts.html                 → Buy LinkedIn accounts (keyword URL)
-best-sites-to-buy-instagram-accounts.html  → redirect → buy-instagram-accounts.html
-css/site.css                               → shared design system
-js/site.js                                 → filters, sort, TOC highlight
+index.html
+buy-instagram-accounts.html
+buy-linkedin-accounts.html
+best-sites-to-buy-instagram-accounts.html  → redirect
+css/site.css
+js/site.js
+partials/header.html   ← edit menu here
+partials/footer.html   ← edit footer here
+tools/sync-chrome.py   ← stamp partials into all pages
 ```
+
+## Edit menu / footer once
+
+1. Change `partials/header.html` or `partials/footer.html`
+2. Run: `python3 tools/sync-chrome.py`
+3. All pages update between `SITE_HEADER_*` / `SITE_FOOTER_*` markers
 
 ## How to open
 
 1. Unzip
-2. Open `index.html` in your browser, or
-3. Run: `python3 -m http.server 8080` inside this folder
+2. Open `index.html`, or run `python3 -m http.server 8080` in this folder
 
 Keep relative paths. Do not move HTML out of this folder.
 
-## Keyword notes
+## Keyword URLs
 
-- Instagram: `buy-instagram-accounts.html` (title still “Best Sites to Buy Instagram Accounts”)
-- LinkedIn: `buy-linkedin-accounts.html` (title “Best Sites to Buy LinkedIn Accounts”)
+- `buy-instagram-accounts.html`
+- `buy-linkedin-accounts.html`

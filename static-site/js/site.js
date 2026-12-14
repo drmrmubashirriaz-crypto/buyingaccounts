@@ -260,13 +260,24 @@
     btn.addEventListener("click", function () {
       var open = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", open ? "false" : "true");
+      btn.setAttribute("aria-label", open ? "Open menu" : "Close menu");
       nav.classList.toggle("is-open", !open);
     });
   }
 
+  function wireActiveNav() {
+    var page = document.body.getAttribute("data-page") || "";
+    document.querySelectorAll("[data-nav]").forEach(function (link) {
+      var on = link.getAttribute("data-nav") === page;
+      if (on) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
   ready(function () {
+    wireActiveNav();
+    wireNavToggle();
     wireFilters();
     wireGuideToc();
-    wireNavToggle();
   });
 })();
