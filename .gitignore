@@ -6,3 +6,4 @@ data/store.json
 *.log
 .DS_Store
 *.tsbuildinfo
+__pycache__/
