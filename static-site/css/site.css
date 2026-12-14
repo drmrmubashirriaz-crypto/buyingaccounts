@@ -11,10 +11,10 @@
   --mint: #00a882;
   --mint-deep: #007a60;
   --coral: #e4572e;
-  --max: 72rem;
+  --max: 70rem;
   --read: 42rem;
-  --display: "Unbounded", system-ui, sans-serif;
-  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --display: "Unbounded", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --radius: 1.25rem;
   --shadow: 0 20px 60px -30px rgba(11, 21, 32, 0.35);
 }
@@ -31,6 +31,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: hidden;
   min-height: 100dvh;
   color: var(--ink);
   background: var(--paper);
@@ -85,6 +86,11 @@ a {
   gap: 1rem;
   padding: 1.25rem 0;
   border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(243, 247, 251, 0.88);
+  backdrop-filter: blur(12px);
 }
 
 .logo {
@@ -566,7 +572,7 @@ a {
   display: block;
   margin-top: 0.7rem;
   font-size: 0.68rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
