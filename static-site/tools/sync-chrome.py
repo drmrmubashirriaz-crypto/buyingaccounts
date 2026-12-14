@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PARTIALS = ROOT / "partials"
 PAGES = [
     ROOT / "index.html",
-    ROOT / "buy-instagram-accounts.html",
-    ROOT / "buy-linkedin-accounts.html",
+    ROOT / "buy-instagram-accounts" / "index.html",
+    ROOT / "buy-linkedin-accounts" / "index.html",
 ]
 
 
@@ -30,14 +30,13 @@ def indent_block(text: str, spaces: int) -> str:
 
 def stamp(page: Path, header: str, footer: str) -> None:
     raw = page.read_text()
-    # Guide pages use .page with 6-space indent; home uses .site with 6-space too
     h = indent_block(header, 6)
     f = indent_block(footer, 6)
 
     if "<!-- SITE_HEADER_START -->" not in raw:
-        raise SystemExit(f"Missing header markers in {page.name}")
+        raise SystemExit(f"Missing header markers in {page}")
     if "<!-- SITE_FOOTER_START -->" not in raw:
-        raise SystemExit(f"Missing footer markers in {page.name}")
+        raise SystemExit(f"Missing footer markers in {page}")
 
     raw = re.sub(
         r"<!-- SITE_HEADER_START -->.*?<!-- SITE_HEADER_END -->",
@@ -54,7 +53,7 @@ def stamp(page: Path, header: str, footer: str) -> None:
         flags=re.S,
     )
     page.write_text(raw)
-    print(f"synced {page.name}")
+    print(f"synced {page.relative_to(ROOT)}")
 
 
 def main() -> None:
