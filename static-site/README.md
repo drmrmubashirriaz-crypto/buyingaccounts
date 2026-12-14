@@ -1,29 +1,24 @@
 # BuyingAccounts Guides (static)
 
-Fresh guide-based static site — HTML / CSS / JS, no build.
+Flat static site — keep this folder together when you unzip.
 
-## Structure
+## Files
 
 ```
-index.html                          → guide library home
-guides/best-sites-to-buy-instagram-accounts.html
+index.html                                 → guide library home
+best-sites-to-buy-instagram-accounts.html  → Instagram guide
 css/site.css
-js/site.js                          → TOC spy + future BuyingAccounts.mountChat()
+js/site.js
 ```
 
-## Preview
+## How to open
 
-```bash
-cd static-site
-python3 -m http.server 8080 --bind 127.0.0.1
-```
+1. Unzip
+2. Open `index.html` in your browser (double-click), **or**
+3. Run: `python3 -m http.server 8080` inside this folder
 
-Open `http://127.0.0.1:8080/` then the Instagram guide.
-
-## Upload
-
-Zip and upload the whole `static-site/` folder to any static host.
+Do not move the HTML files out of this folder or styles will break.
 
 ## Future chat
 
-Call `BuyingAccounts.mountChat('#ba-chat')` after dropping in your chat script.
+`BuyingAccounts.mountChat('#ba-chat')`
