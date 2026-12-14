@@ -13,7 +13,7 @@
   --mint-deep: #007a60;
   --coral: #e4572e;
   --amber: #c9851a;
-  --max: 74rem;
+  --max: 88rem;
   --read: 42rem;
   --display: "Unbounded", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
@@ -74,7 +74,8 @@ a {
   mask-image: linear-gradient(180deg, black, transparent 85%);
 }
 
-.site {
+.site,
+.page {
   width: min(var(--max), calc(100% - 2rem));
   margin: 0 auto;
 }
@@ -359,6 +360,7 @@ a {
 }
 
 /* —— Directory shell —— */
+/* Legacy 2-col: main + filters */
 .dir-shell {
   display: grid;
   gap: 1.5rem;
@@ -373,15 +375,35 @@ a {
   }
 }
 
+/* 3-col guide: TOC left · content · filters right */
+.dir-layout {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem 0 3.5rem;
+}
+
+@media (min-width: 1120px) {
+  .dir-layout {
+    grid-template-columns: 13.25rem minmax(0, 1fr) 15rem;
+    gap: 1.35rem 1.5rem;
+    align-items: start;
+  }
+}
+
+.dir-toc,
 .dir-filters {
   display: none;
 }
 
-@media (min-width: 1040px) {
+@media (min-width: 1120px) {
+  .dir-toc,
   .dir-filters {
     display: block;
     position: sticky;
     top: 4.5rem;
+    max-height: calc(100dvh - 5.25rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 1.1rem;
     border-radius: var(--radius);
     background: var(--panel-solid);
@@ -390,6 +412,7 @@ a {
   }
 }
 
+.dir-toc h2,
 .dir-filters h2 {
   margin: 0 0 0.85rem;
   font-size: 0.72rem;
@@ -406,16 +429,17 @@ a {
 
 .guide-toc {
   display: grid;
-  gap: 0.2rem;
-  margin-bottom: 0.35rem;
+  gap: 0.15rem;
+  margin: 0;
 }
 
 .guide-toc a {
   display: block;
-  padding: 0.35rem 0.45rem;
+  padding: 0.32rem 0.45rem;
   border-radius: 0.45rem;
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
   color: var(--ink-soft);
 }
 
@@ -1440,3 +1464,9 @@ a {
 #listings {
   scroll-margin-top: 5rem;
 }
+
+/* Extra listing marks */
+.listing-mark.amber { background: #c47a1a; color: #fff; }
+.listing-mark.ink { background: #2a3340; color: #fff; }
+.listing-mark.sage { background: #4a7c59; color: #fff; }
+.listing-mark.rose { background: #a65d5d; color: #fff; }
