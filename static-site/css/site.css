@@ -367,7 +367,7 @@ a {
 
 @media (min-width: 1040px) {
   .dir-shell {
-    grid-template-columns: 15.5rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 15.5rem;
     gap: 2rem;
     align-items: start;
   }

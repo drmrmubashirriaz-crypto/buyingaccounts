@@ -2,6 +2,7 @@
  * BuyingAccounts Directory
  * Filters start OFF. No checks = show all shops.
  * Any checked filters = shop must match ALL checked tags.
+ * Changing a filter jumps to #listings.
  */
 (function () {
   function ready(fn) {
@@ -44,7 +45,18 @@
       (total === 1 ? "" : "s");
   }
 
-  function applyDirectoryFilters() {
+  function jumpToListings() {
+    var target = document.getElementById("listings");
+    if (!target) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.scrollIntoView();
+    } else {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function applyDirectoryFilters(opts) {
+    opts = opts || {};
     var list = document.getElementById("listings-list");
     if (!list) return;
 
@@ -69,6 +81,8 @@
     if (empty) {
       empty.hidden = !(needed.length && visible === 0);
     }
+
+    if (opts.jump) jumpToListings();
   }
 
   function sortListings() {
@@ -102,7 +116,7 @@
     });
   }
 
-  function clearFilters() {
+  function clearFilters(jump) {
     document
       .querySelectorAll('.dir-filters input[type="checkbox"]')
       .forEach(function (input) {
@@ -114,7 +128,7 @@
         chip.getAttribute("data-chip") === "all"
       );
     });
-    applyDirectoryFilters();
+    applyDirectoryFilters({ jump: !!jump });
   }
 
   function wireFilters() {
@@ -125,17 +139,23 @@
 
     Array.prototype.forEach.call(inputs, function (input) {
       input.checked = false;
-      input.addEventListener("change", applyDirectoryFilters);
+      input.addEventListener("change", function () {
+        applyDirectoryFilters({ jump: true });
+      });
     });
 
     var reset = document.getElementById("reset-filters");
-    if (reset) reset.addEventListener("click", clearFilters);
+    if (reset) {
+      reset.addEventListener("click", function () {
+        clearFilters(true);
+      });
+    }
 
     var sort = document.getElementById("sort-listings");
     if (sort) {
       sort.addEventListener("change", function () {
         sortListings();
-        applyDirectoryFilters();
+        applyDirectoryFilters({ jump: false });
       });
     }
 
@@ -157,11 +177,11 @@
           if (match) match.checked = true;
         }
 
-        applyDirectoryFilters();
+        applyDirectoryFilters({ jump: true });
       });
     });
 
-    applyDirectoryFilters();
+    applyDirectoryFilters({ jump: false });
   }
 
   ready(wireFilters);
