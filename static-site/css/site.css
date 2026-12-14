@@ -441,11 +441,20 @@ a {
   font-size: 0.82rem;
   line-height: 1.35;
   color: var(--ink-soft);
+  border-left: 3px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .guide-toc a:hover {
   background: rgba(0, 168, 130, 0.08);
   color: var(--mint-deep);
+}
+
+.guide-toc a.is-active {
+  background: rgba(0, 168, 130, 0.14);
+  color: var(--mint-deep);
+  font-weight: 600;
+  border-left-color: var(--mint);
 }
 
 .filter-group {
@@ -1460,8 +1469,27 @@ a {
 }
 
 
-/* listings scroll anchor under sticky header */
-#listings {
+/* Section anchors under sticky header */
+#listings,
+#best-for,
+#glance,
+#compare,
+#types,
+#delivery-format,
+#payments,
+#geo,
+#warming,
+#ads,
+#connection,
+#prices,
+#checklist,
+#glossary,
+#method,
+#faq,
+#trust,
+#related,
+#delivery,
+#scams {
   scroll-margin-top: 5rem;
 }
 

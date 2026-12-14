@@ -194,5 +194,79 @@
     applyDirectoryFilters({ jump: false });
   }
 
-  ready(wireFilters);
+  function wireGuideToc() {
+    var toc = document.querySelector(".guide-toc");
+    if (!toc) return;
+
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+    if (!links.length) return;
+
+    var sections = [];
+    links.forEach(function (link) {
+      var id = (link.getAttribute("href") || "").slice(1);
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (el) sections.push({ id: id, el: el, link: link });
+    });
+    if (!sections.length) return;
+
+    function setActive(id) {
+      links.forEach(function (link) {
+        var on = (link.getAttribute("href") || "") === "#" + id;
+        link.classList.toggle("is-active", on);
+        if (on) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function currentSectionId() {
+      var header = document.querySelector(".topbar");
+      var offset = (header ? header.offsetHeight : 0) + 28;
+      var active = sections[0].id;
+      for (var i = 0; i < sections.length; i++) {
+        var top = sections[i].el.getBoundingClientRect().top;
+        if (top - offset <= 0) active = sections[i].id;
+        else break;
+      }
+      return active;
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        setActive(currentSectionId());
+        ticking = false;
+      });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    setActive(currentSectionId());
+
+    links.forEach(function (link) {
+      link.addEventListener("click", function () {
+        var id = (link.getAttribute("href") || "").slice(1);
+        if (id) setActive(id);
+      });
+    });
+  }
+
+  function wireNavToggle() {
+    var btn = document.querySelector(".nav-toggle");
+    var nav = document.getElementById("site-nav");
+    if (!btn || !nav) return;
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      nav.classList.toggle("is-open", !open);
+    });
+  }
+
+  ready(function () {
+    wireFilters();
+    wireGuideToc();
+    wireNavToggle();
+  });
 })();
