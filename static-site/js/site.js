@@ -48,11 +48,21 @@
   function jumpToListings() {
     var target = document.getElementById("listings");
     if (!target) return;
-    // Hash + scroll-margin keeps the listings header under the sticky topbar.
-    if (window.location.hash === "#listings") {
-      history.replaceState(null, "", window.location.pathname + window.location.search);
-    }
-    window.location.hash = "listings";
+    var header = document.querySelector(".topbar");
+    var offset = (header ? header.offsetHeight : 0) + 16;
+    // Wait a frame so filter show/hide layout settles, then jump.
+    window.requestAnimationFrame(function () {
+      var y =
+        target.getBoundingClientRect().top + window.pageYOffset - offset;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: Math.max(0, y),
+        behavior: reduce ? "auto" : "smooth",
+      });
+      try {
+        history.replaceState(null, "", "#listings");
+      } catch (e) {}
+    });
   }
 
   function applyDirectoryFilters(opts) {
