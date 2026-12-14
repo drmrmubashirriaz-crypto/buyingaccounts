@@ -679,6 +679,11 @@ a {
 }
 
 /* —— Listings toolbar —— */
+#listings,
+.listings-head {
+  scroll-margin-top: 5rem;
+}
+
 .listings-head {
   display: flex;
   flex-wrap: wrap;
@@ -1428,4 +1433,10 @@ a {
   background: var(--panel-solid);
   font-size: 0.8rem;
   color: var(--ink-soft);
+}
+
+
+/* listings scroll anchor under sticky header */
+#listings {
+  scroll-margin-top: 5rem;
 }

@@ -48,11 +48,11 @@
   function jumpToListings() {
     var target = document.getElementById("listings");
     if (!target) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      target.scrollIntoView();
-    } else {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Hash + scroll-margin keeps the listings header under the sticky topbar.
+    if (window.location.hash === "#listings") {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
     }
+    window.location.hash = "listings";
   }
 
   function applyDirectoryFilters(opts) {
