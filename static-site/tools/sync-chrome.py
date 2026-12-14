@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Stamp partials/header.html and partials/footer.html into every site page."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PARTIALS = ROOT / "partials"
+PAGES = [
+    ROOT / "index.html",
+    ROOT / "buy-instagram-accounts" / "index.html",
+    ROOT / "buy-linkedin-accounts" / "index.html",
+    ROOT / "buy-codm-accounts" / "index.html",
+]
+
+
+def indent_block(text: str, spaces: int) -> str:
+    pad = " " * spaces
+    lines = text.strip("\n").splitlines()
+    return "\n".join(pad + line if line.strip() else line for line in lines)
+
+
+def stamp(page: Path, header: str, footer: str) -> None:
+    raw = page.read_text()
+    h = indent_block(header, 6)
+    f = indent_block(footer, 6)
+    if "<!-- SITE_HEADER_START -->" not in raw:
+        raise SystemExit(f"Missing header markers in {page}")
+    if "<!-- SITE_FOOTER_START -->" not in raw:
+        raise SystemExit(f"Missing footer markers in {page}")
+    raw = re.sub(
+        r"<!-- SITE_HEADER_START -->.*?<!-- SITE_HEADER_END -->",
+        f"<!-- SITE_HEADER_START -->\n{h}\n      <!-- SITE_HEADER_END -->",
+        raw,
+        count=1,
+        flags=re.S,
+    )
+    raw = re.sub(
+        r"<!-- SITE_FOOTER_START -->.*?<!-- SITE_FOOTER_END -->",
+        f"<!-- SITE_FOOTER_START -->\n{f}\n      <!-- SITE_FOOTER_END -->",
+        raw,
+        count=1,
+        flags=re.S,
+    )
+    page.write_text(raw)
+    print(f"synced {page.relative_to(ROOT)}")
+
+
+def main() -> None:
+    header = (PARTIALS / "header.html").read_text()
+    footer = (PARTIALS / "footer.html").read_text()
+    for page in PAGES:
+        if not page.exists():
+            raise SystemExit(f"Missing page {page}")
+        stamp(page, header, footer)
+
+
+if __name__ == "__main__":
+    main()
