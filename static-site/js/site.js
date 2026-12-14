@@ -1,9 +1,9 @@
 /**
- * BuyingAccounts Directory — filters + sort
+ * BuyingAccounts Directory
+ * Filters start OFF. No checks = show all shops.
+ * Any checked filters = shop must match ALL checked tags.
  */
 (function () {
-  var BA = (window.BuyingAccounts = window.BuyingAccounts || {});
-
   function ready(fn) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", fn);
@@ -19,49 +19,56 @@
       .filter(Boolean);
   }
 
-  function checkedValues(name) {
+  function checkedFilterValues() {
     return Array.prototype.map.call(
-      document.querySelectorAll('input[name="' + name + '"]:checked'),
+      document.querySelectorAll('.dir-filters input[type="checkbox"]:checked'),
       function (el) {
         return el.value;
       }
     );
   }
 
-  function overlaps(haystack, needles) {
-    if (!needles.length) return false;
-    return needles.some(function (n) {
-      return haystack.indexOf(n) !== -1;
-    });
-  }
-
-  function updateCount(visible) {
+  function updateCount(visible, total) {
     var el = document.getElementById("listings-count");
     if (!el) return;
+    if (!visible && checkedFilterValues().length) {
+      el.textContent = "Showing 0 shops (no match)";
+      return;
+    }
     el.textContent =
-      "Showing " + visible + " shop" + (visible === 1 ? "" : "s");
+      "Showing " +
+      visible +
+      " of " +
+      total +
+      " shop" +
+      (total === 1 ? "" : "s");
   }
 
   function applyDirectoryFilters() {
     var list = document.getElementById("listings-list");
     if (!list) return;
 
-    var types = checkedValues("type");
-    var prices = checkedValues("price");
-    var bests = checkedValues("best");
+    var needed = checkedFilterValues();
     var cards = Array.prototype.slice.call(list.querySelectorAll(".listing"));
     var visible = 0;
 
     cards.forEach(function (card) {
-      var typeOk = overlaps(tokens(card.getAttribute("data-type")), types);
-      var priceOk = overlaps(tokens(card.getAttribute("data-price")), prices);
-      var bestOk = overlaps(tokens(card.getAttribute("data-best")), bests);
-      var show = typeOk && priceOk && bestOk;
+      var tags = tokens(card.getAttribute("data-filters") || "");
+      var show =
+        !needed.length ||
+        needed.every(function (tag) {
+          return tags.indexOf(tag) !== -1;
+        });
       card.classList.toggle("is-hidden", !show);
       if (show) visible += 1;
     });
 
-    updateCount(visible);
+    updateCount(visible, cards.length);
+
+    var empty = document.getElementById("filter-empty");
+    if (empty) {
+      empty.hidden = !(needed.length && visible === 0);
+    }
   }
 
   function sortListings() {
@@ -95,10 +102,19 @@
     });
   }
 
-  function setAllChecked(inputs, on) {
-    Array.prototype.forEach.call(inputs, function (input) {
-      input.checked = on;
+  function clearFilters() {
+    document
+      .querySelectorAll('.dir-filters input[type="checkbox"]')
+      .forEach(function (input) {
+        input.checked = false;
+      });
+    document.querySelectorAll(".chip").forEach(function (chip) {
+      chip.classList.toggle(
+        "is-on",
+        chip.getAttribute("data-chip") === "all"
+      );
     });
+    applyDirectoryFilters();
   }
 
   function wireFilters() {
@@ -108,22 +124,12 @@
     if (!inputs.length) return;
 
     Array.prototype.forEach.call(inputs, function (input) {
+      input.checked = false;
       input.addEventListener("change", applyDirectoryFilters);
     });
 
     var reset = document.getElementById("reset-filters");
-    if (reset) {
-      reset.addEventListener("click", function () {
-        setAllChecked(inputs, true);
-        document.querySelectorAll(".chip").forEach(function (chip) {
-          chip.classList.toggle(
-            "is-on",
-            chip.getAttribute("data-chip") === "all"
-          );
-        });
-        applyDirectoryFilters();
-      });
-    }
+    if (reset) reset.addEventListener("click", clearFilters);
 
     var sort = document.getElementById("sort-listings");
     if (sort) {
@@ -140,33 +146,16 @@
           c.classList.toggle("is-on", c === chip);
         });
 
-        if (value === "all") {
-          setAllChecked(inputs, true);
-          applyDirectoryFilters();
-          return;
-        }
-
-        // Keep price open; narrow type or best
         Array.prototype.forEach.call(inputs, function (input) {
-          if (input.name === "price") {
-            input.checked = true;
-            return;
-          }
-          if (value === "bulk" || value === "packs") {
-            input.checked =
-              input.nameAttribute("name") === "best"
-                ? input.value === "bulk" || value === "packs"
-                : true;
-            return;
-          }
-          if (input.name === "type") {
-            input.checked = input.value === value;
-            return;
-          }
-          if (input.name === "best") {
-            input.checked = true;
-          }
+          input.checked = false;
         });
+
+        if (value !== "all") {
+          var match = document.querySelector(
+            '.dir-filters input[type="checkbox"][value="' + value + '"]'
+          );
+          if (match) match.checked = true;
+        }
 
         applyDirectoryFilters();
       });
