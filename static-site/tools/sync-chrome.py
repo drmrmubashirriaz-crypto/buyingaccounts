@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Stamp partials/header.html and partials/footer.html into every site page.
-
-Edit the partials, then run:
-  python3 tools/sync-chrome.py
-
-Markers in each HTML file:
-  <!-- SITE_HEADER_START --> ... <!-- SITE_HEADER_END -->
-  <!-- SITE_FOOTER_START --> ... <!-- SITE_FOOTER_END -->
-"""
+"""Stamp partials/header.html and partials/footer.html into every site page."""
 from __future__ import annotations
 
 import re
@@ -19,6 +11,7 @@ PAGES = [
     ROOT / "index.html",
     ROOT / "buy-instagram-accounts" / "index.html",
     ROOT / "buy-linkedin-accounts" / "index.html",
+    ROOT / "buy-codm-accounts" / "index.html",
 ]
 
 
@@ -32,12 +25,10 @@ def stamp(page: Path, header: str, footer: str) -> None:
     raw = page.read_text()
     h = indent_block(header, 6)
     f = indent_block(footer, 6)
-
     if "<!-- SITE_HEADER_START -->" not in raw:
         raise SystemExit(f"Missing header markers in {page}")
     if "<!-- SITE_FOOTER_START -->" not in raw:
         raise SystemExit(f"Missing footer markers in {page}")
-
     raw = re.sub(
         r"<!-- SITE_HEADER_START -->.*?<!-- SITE_HEADER_END -->",
         f"<!-- SITE_HEADER_START -->\n{h}\n      <!-- SITE_HEADER_END -->",
