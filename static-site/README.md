@@ -1,23 +1,23 @@
-# BuyingAccounts Guides (static)
+# BuyingAccounts static directory
 
-Flat static site — keep this folder together when you unzip.
+Upload-ready HTML/CSS/JS review directory (GoodFirms-style listings).
 
 ## Files
 
 ```
-index.html                                 → guide library home
-best-sites-to-buy-instagram-accounts.html  → Instagram guide
+index.html                                 → directory hub
+best-sites-to-buy-instagram-accounts.html  → Instagram niche-shop directory
 css/site.css
-js/site.js
+js/site.js                                 → filters + sort
 ```
 
 ## How to open
 
 1. Unzip
-2. Open `index.html` in your browser (double-click), **or**
+2. Open `index.html` in your browser, **or**
 3. Run: `python3 -m http.server 8080` inside this folder
 
-Do not move the HTML files out of this folder or styles will break.
+Keep relative paths — do not move HTML out of this folder.
 
 ## Future chat
 
