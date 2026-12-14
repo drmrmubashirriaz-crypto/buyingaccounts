@@ -409,6 +409,15 @@ a {
     background: var(--panel-solid);
     border: 1px solid var(--line);
     box-shadow: var(--shadow);
+    scrollbar-width: none; /* Firefox — match clean left-panel look */
+    -ms-overflow-style: none;
+  }
+
+  .dir-toc::-webkit-scrollbar,
+  .dir-filters::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
   }
 }
 
@@ -425,6 +434,67 @@ a {
 .dir-filters h2 + h2,
 .guide-toc + h2 {
   margin-top: 1.25rem;
+}
+
+/* Right filters: same quiet row treatment as left TOC */
+.dir-filters .filter-group {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.dir-filters .filter-group:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0.5rem;
+}
+
+.dir-filters .filter-group h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dir-filters .filter-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.32rem 0.45rem;
+  border-radius: 0.45rem;
+  border-left: 3px solid transparent;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.dir-filters .filter-group label:hover {
+  background: rgba(0, 168, 130, 0.08);
+  color: var(--mint-deep);
+}
+
+.dir-filters .filter-group label:has(input:checked) {
+  background: rgba(0, 168, 130, 0.14);
+  color: var(--mint-deep);
+  font-weight: 600;
+  border-left-color: var(--mint);
+}
+
+.dir-filters .filter-hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.dir-filters #reset-filters {
+  margin-top: 0.25rem;
+  border-radius: 0.45rem;
 }
 
 .guide-toc {
@@ -1011,22 +1081,7 @@ a {
 }
 
 .listing-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.listing-foot a.more {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--mint-deep);
-  text-decoration: none;
-}
-
-.listing-foot a.more:hover {
-  text-decoration: underline;
+  display: block;
 }
 
 .pc-inline {
