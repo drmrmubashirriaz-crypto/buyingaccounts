@@ -6,8 +6,9 @@ Upload-ready HTML/CSS/JS review directory.
 
 ```
 index.html                                 → directory hub
+buy-instagram-accounts.html                → Buy Instagram accounts (keyword URL)
 buy-linkedin-accounts.html                 → Buy LinkedIn accounts (keyword URL)
-best-sites-to-buy-instagram-accounts.html  → Instagram shop directory
+best-sites-to-buy-instagram-accounts.html  → redirect → buy-instagram-accounts.html
 css/site.css                               → shared design system
 js/site.js                                 → filters, sort, TOC highlight
 ```
@@ -22,5 +23,5 @@ Keep relative paths. Do not move HTML out of this folder.
 
 ## Keyword notes
 
-- LinkedIn page filename is `buy-linkedin-accounts.html` so uploads can target **buy linkedin accounts**.
-- Page title / H1 still use “Best Sites to Buy LinkedIn Accounts”.
+- Instagram: `buy-instagram-accounts.html` (title still “Best Sites to Buy Instagram Accounts”)
+- LinkedIn: `buy-linkedin-accounts.html` (title “Best Sites to Buy LinkedIn Accounts”)
