@@ -1,23 +1,29 @@
-# BuyingAccounts static site
+# BuyingAccounts Guides (static)
 
-Plain HTML / CSS / JS — upload this folder to any host (Netlify, Cloudflare Pages, S3, cPanel, etc.).
+Fresh guide-based static site — HTML / CSS / JS, no build.
 
-## Pages
+## Structure
 
-- `index.html` — home + guide list + chat placeholder
-- `best-sites-to-buy-instagram-accounts.html` — full Instagram guide (same content stack as the live Next page)
+```
+index.html                          → guide library home
+guides/best-sites-to-buy-instagram-accounts.html
+css/site.css
+js/site.js                          → TOC spy + future BuyingAccounts.mountChat()
+```
 
-## Local preview
+## Preview
 
 ```bash
 cd static-site
 python3 -m http.server 8080 --bind 127.0.0.1
-# open http://127.0.0.1:8080/best-sites-to-buy-instagram-accounts.html
 ```
 
-## Future AI chat
+Open `http://127.0.0.1:8080/` then the Instagram guide.
 
-1. Add your chat script.
-2. Uncomment `BuyingAccounts.mountChat("#ba-chat")` in `js/main.js` (or call it from your script).
+## Upload
 
-No build step required.
+Zip and upload the whole `static-site/` folder to any static host.
+
+## Future chat
+
+Call `BuyingAccounts.mountChat('#ba-chat')` after dropping in your chat script.
