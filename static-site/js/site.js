@@ -89,7 +89,9 @@
 
     var empty = document.getElementById("filter-empty");
     if (empty) {
-      empty.hidden = !(needed.length && visible === 0);
+      var showEmpty = needed.length && visible === 0;
+      empty.hidden = !showEmpty;
+      empty.style.display = showEmpty ? "" : "none";
     }
 
     if (opts.jump) jumpToListings();
