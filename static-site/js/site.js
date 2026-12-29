@@ -212,6 +212,13 @@
     });
     if (!sections.length) return;
 
+    sections.sort(function (a, b) {
+      var pos = a.el.compareDocumentPosition(b.el);
+      if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+      if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+      return 0;
+    });
+
     function setActive(id) {
       links.forEach(function (link) {
         var on = (link.getAttribute("href") || "") === "#" + id;
