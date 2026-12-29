@@ -89,7 +89,9 @@
 
     var empty = document.getElementById("filter-empty");
     if (empty) {
-      empty.hidden = !(needed.length && visible === 0);
+      var showEmpty = needed.length && visible === 0;
+      empty.hidden = !showEmpty;
+      empty.style.display = showEmpty ? "" : "none";
     }
 
     if (opts.jump) jumpToListings();
@@ -209,6 +211,13 @@
       if (el) sections.push({ id: id, el: el, link: link });
     });
     if (!sections.length) return;
+
+    sections.sort(function (a, b) {
+      var pos = a.el.compareDocumentPosition(b.el);
+      if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+      if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+      return 0;
+    });
 
     function setActive(id) {
       links.forEach(function (link) {

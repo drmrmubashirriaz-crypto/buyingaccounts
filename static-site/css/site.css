@@ -138,6 +138,12 @@ a {
   color: var(--muted);
 }
 
+body[data-page="codm"] .logo-copy span {
+  letter-spacing: 0.04em;
+  max-width: 14rem;
+  line-height: 1.25;
+}
+
 .nav-toggle {
   display: none;
   width: 2.5rem;
@@ -611,6 +617,12 @@ a {
   display: grid;
   gap: 1.5rem;
   padding: 1.5rem 0 3.5rem;
+}
+
+.dir-main,
+.table-wrap {
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 1120px) {
@@ -1833,6 +1845,46 @@ a {
   background: rgba(228, 87, 46, 0.08);
   color: var(--ink-soft);
   font-size: 0.9rem;
+}
+
+.filter-empty[hidden],
+.filter-empty[style*="display:none"],
+.filter-empty[style*="display: none"] {
+  display: none !important;
+}
+
+.audit-box {
+  margin: 1.35rem 0 0;
+}
+
+.direct-answer {
+  margin: 0 0 1.15rem;
+  max-width: 46rem;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.shot-placeholder {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.shot-placeholder p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.shot-placeholder figcaption {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.fee-table {
+  min-width: 52rem;
 }
 
 .related-searches {
